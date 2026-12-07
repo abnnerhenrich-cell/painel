@@ -1,3 +1,14 @@
-# JB PIX V9
-Abra index.html no Chrome ou Edge após extrair todos os arquivos. Para publicar, envie o conteúdo da pasta ao GitHub e importe no Vercel (Other, sem build).
-Imagens realistas geradas por IA, 25 arquivos locais. Áudio desativado ao iniciar; nenhum MP3 incluído. Configurações ficam abaixo do painel. Tela cheia usa API do navegador com alternativa de expansão na janela; Esc sai. Federal tem prioridade quarta 19:30–20:50 e domingo 11:00–13:50. Dados locais, sem sincronização entre dispositivos.
+# JB PIX V12
+Operador: index.html. Escala padrão 50% (960 × 540). OBS: mesmo endereço com ?obs=1, fonte Navegador 1920 × 1080, 60 FPS. Não é necessário tela cheia.
+
+## Publicação e sincronização
+1. Envie todo o conteúdo deste ZIP ao GitHub, inclusive api/sync.js e assets. Importe no Vercel (Other).
+2. Crie um banco Redis no Upstash (https://console.upstash.com/). Copie REST URL e REST Token.
+3. No Vercel, Settings > Environment Variables, adicione UPSTASH_REDIS_REST_URL, UPSTASH_REDIS_REST_TOKEN e JB_SYNC_SECRET (senha longa aleatória escolhida por você). Faça novo deploy.
+4. Abra o painel operador, Configurações, informe a mesma senha de sincronização e clique Conectar / sincronizar. Confirme o status OBS sincronizado.
+5. Clique Copiar URL OBS e cole na fonte Navegador do OBS. Defina 1920 × 1080 e 60 FPS. O OBS consulta o servidor a cada segundo.
+
+Sem Redis, a sincronização funciona somente entre abas da mesma origem e perfil de navegador, não entre Chrome e OBS. A leitura do painel online é pública; não inclua informações privadas. A escrita exige senha. Use um único operador. Imagens personalizadas muito grandes podem exceder o limite de envio de 3,5 MB. Áudio desativado na transmissão. Os resultados e configurações são mantidos no armazenamento local do operador e replicados ao Redis. Não há migração automática de dados entre domínios.
+
+
+V13: marca d’água JBPIXS centralizada, opacidade de 20%, independente do fundo animado. Configuração OBS e sincronização permanecem iguais à V12.
