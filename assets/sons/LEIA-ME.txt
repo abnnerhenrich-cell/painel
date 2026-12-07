@@ -1,0 +1,26 @@
+Arquivos MP3 por grupo:
+1.mp3 - Avestruz
+2.mp3 - Águia
+3.mp3 - Burro
+4.mp3 - Borboleta
+5.mp3 - Cachorro
+6.mp3 - Cabra
+7.mp3 - Carneiro
+8.mp3 - Camelo
+9.mp3 - Cobra
+10.mp3 - Coelho
+11.mp3 - Cavalo
+12.mp3 - Elefante
+13.mp3 - Galo
+14.mp3 - Gato
+15.mp3 - Jacaré
+16.mp3 - Leão
+17.mp3 - Macaco
+18.mp3 - Porco
+19.mp3 - Pavão
+20.mp3 - Peru
+21.mp3 - Touro
+22.mp3 - Tigre
+23.mp3 - Urso
+24.mp3 - Veado
+25.mp3 - Vaca
