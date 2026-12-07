@@ -14,3 +14,5 @@ Sem Redis, a sincronização funciona somente entre abas da mesma origem e perfi
 V13: marca d’água JBPIXS centralizada, opacidade de 20%, independente do fundo animado. Configuração OBS e sincronização permanecem iguais à V12.
 
 V15: opacidade da marca d’água de 50%; indicador visual V15. Fundo animado preservado.
+
+V16: 6º prêmio manual; 7º automático pela multiplicação dos dois primeiros, extraindo o bloco dos milhares (ou os três primeiros algarismos para produtos menores que 100000). Produtos com menos de três algarismos recebem zeros à esquerda. Resultados antigos do sexto são preservados para conferência manual; o sétimo é recalculado.
