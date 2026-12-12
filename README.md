@@ -16,3 +16,5 @@ V13: marca d’água JBPIXS centralizada, opacidade de 20%, independente do fund
 V15: opacidade da marca d’água de 50%; indicador visual V15. Fundo animado preservado.
 
 V16: 6º prêmio manual; 7º automático pela multiplicação dos dois primeiros, extraindo o bloco dos milhares (ou os três primeiros algarismos para produtos menores que 100000). Produtos com menos de três algarismos recebem zeros à esquerda. Resultados antigos do sexto são preservados para conferência manual; o sétimo é recalculado.
+
+V17: nova extração PTN-RIO 19:30 / LOOK 19:20, com seleção manual e automática baseada no horário LOOK (19:20). Índices anteriores preservados para manter o histórico.
