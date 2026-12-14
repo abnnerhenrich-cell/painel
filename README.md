@@ -24,3 +24,5 @@ V18: identificação visual do animal a partir de dois dígitos, atualizada pelo
 V19: tema natalino opcional, marca JBPix no cabeçalho e fotos de 100 px com contorno.
 
 V21: cabeçalho JBPIXS, luzes natalinas animadas e neve nas margens.
+
+V23: canvas fixo 1920 × 1080, margens e sete linhas ajustadas; fonte OBS ocupa a janela sem distorção.
