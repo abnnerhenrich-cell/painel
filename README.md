@@ -20,3 +20,5 @@ V16: 6º prêmio manual; 7º automático pela multiplicação dos dois primeiros
 V17: nova extração PTN-RIO 19:30 / LOOK 19:20, com seleção manual e automática baseada no horário LOOK (19:20). Índices anteriores preservados para manter o histórico.
 
 V18: identificação visual do animal a partir de dois dígitos, atualizada pelos dois últimos dígitos durante a digitação. Som e animação de revelação permanecem reservados ao prêmio completo.
+
+V19: tema natalino opcional, marca JBPix no cabeçalho e fotos de 100 px com contorno.
