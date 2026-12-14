@@ -22,3 +22,5 @@ V17: nova extração PTN-RIO 19:30 / LOOK 19:20, com seleção manual e automát
 V18: identificação visual do animal a partir de dois dígitos, atualizada pelos dois últimos dígitos durante a digitação. Som e animação de revelação permanecem reservados ao prêmio completo.
 
 V19: tema natalino opcional, marca JBPix no cabeçalho e fotos de 100 px com contorno.
+
+V21: cabeçalho JBPIXS, luzes natalinas animadas e neve nas margens.
