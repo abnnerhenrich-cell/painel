@@ -1,0 +1,72 @@
+/* Camada de fim de ano sobre a composição original da V23 */
+@font-face{font-family:Saudacao;src:url("assets/Caveat_700Bold.ttf") format("truetype");font-weight:700;font-display:swap}
+.reveillon,#confetes,.saudacao{display:none}
+#stage.newyear .bg{
+  background:linear-gradient(120deg,#130d0b,#422316,#110e0e,#2d2018);
+  background-size:200% 200%
+}
+#stage.newyear .reveillon{
+  display:block;position:absolute;inset:0;z-index:-2;pointer-events:none;
+  background:#180f0b url("assets/fogos.webp") center/cover no-repeat;
+  animation:revelarCeu .85s ease-out both
+}
+#stage.newyear .custom{opacity:.42;z-index:-1}
+#stage.newyear .beam{opacity:.10}
+#fogos{display:block;width:100%;height:100%;object-fit:cover}
+#stage.newyear .reveillon:after{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(ellipse 250px 88px at 18% 10%,#0f0906b5,transparent),
+             radial-gradient(ellipse 250px 88px at 82% 10%,#0f0906b5,transparent),
+             radial-gradient(ellipse 275px 115px at 50% 12%,#120a06cc,transparent)
+}
+#stage.newyear header{color:#fffaf0;text-shadow:0 2px 5px #090500,0 0 16px #100800,0 0 4px #0d0802}
+#stage.newyear .brand{color:#fffbf4;text-shadow:0 3px 0 #936029,0 0 25px #fbb95c75}
+#stage.newyear .brand b{color:#ffd572}
+#stage.newyear .line{
+  position:relative;background:linear-gradient(90deg,transparent,#daa351,#fff2ba,#d5993f,transparent);
+  background-size:200%
+}
+#stage.newyear .saudacao{
+  position:absolute;display:block;top:50%;left:50%;transform:translate(-50%,-55%);
+  background:linear-gradient(90deg,transparent,#180f0b 12% 88%,transparent);
+  color:#ffde93;font:700 38px/1 Saudacao,cursive;white-space:nowrap;padding:0 52px;
+  text-shadow:0 2px 3px #100803,0 0 12px #ffbf4550;pointer-events:none
+}
+.saudacao:before,.saudacao:after{
+  content:"✦";position:absolute;left:25px;top:10px;font:20px Arial;color:#fff7df;
+  text-shadow:0 0 10px #ffc34a;animation:estrelaAno 2.4s ease-in-out infinite alternate
+}
+.saudacao:after{left:auto;right:25px;animation-delay:-2.4s}
+#stage.newyear .heading{
+  background:linear-gradient(180deg,#fff8df,#efce87);box-shadow:0 5px 0 #976124;color:#301a12
+}
+#stage.newyear .animal{border-color:#eac57a}
+#stage.newyear .cell,#stage.newyear .prize-wrap{background:#fffdf6}
+#stage.newyear .prize-wrap input.number{background:transparent}
+#stage.newyear .rank{text-shadow:0 2px 5px #000,0 0 6px #000;color:#ffe3a0}
+#stage.newyear .wait-dot{background:#ad792b}
+#stage.newyear #confetes{display:block;position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden}
+#confetes i{position:absolute;top:-22px;animation:cairAno var(--s) var(--delay) linear infinite}
+#confetes i:before{
+  content:"";display:block;width:var(--w);height:calc(var(--w) * 1.85);border-radius:1px;
+  background:linear-gradient(130deg,#b27b28,#fff5bb 50%,#edac41);
+  animation:virarAno var(--spin) var(--delay) ease-in-out infinite
+}
+#confetes i:nth-child(5n):before{background:linear-gradient(115deg,#c9c2ae,#fff,#ded7c8)}
+#confetes i:nth-child(2n):before{animation-direction:reverse}
+@keyframes revelarCeu{from{opacity:.2}to{opacity:1}}
+@keyframes estrelaAno{from{opacity:.38;transform:scale(.6)}to{opacity:1;transform:scale(1.11)}}
+@keyframes cairAno{
+  0%{transform:translate3d(0,0,0)}
+  20%{transform:translate3d(-9px,225px,0)}
+  43%{transform:translate3d(9px,480px,0)}
+  71%{transform:translate3d(-6px,800px,0)}
+  100%{transform:translate3d(7px,1130px,0)}
+}
+@keyframes virarAno{
+  0%{transform:rotate(12deg) rotateY(0);opacity:.86}
+  40%{transform:rotate(133deg) rotateY(130deg);opacity:.52}
+  75%{transform:rotate(216deg) rotateY(265deg);opacity:.95}
+  100%{transform:rotate(372deg) rotateY(360deg);opacity:.86}
+}
+@media(prefers-reduced-motion:reduce){#stage.newyear #confetes{display:none}.saudacao:before,.saudacao:after{animation:none}}
