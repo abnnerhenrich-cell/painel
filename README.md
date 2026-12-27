@@ -1,5 +1,13 @@
-# JB PIX V12
-Operador: index.html. Escala padrão 50% (960 × 540). OBS: mesmo endereço com ?obs=1, fonte Navegador 1920 × 1080, 60 FPS. Não é necessário tela cheia.
+# JBPIXS V24 • Ano Novo
+
+O tema Ano Novo abre por padrão. Para mudar, use o seletor ao lado da escala na barra de controle. Natal e Clássico continuam disponíveis. O tema escolhido fica salvo neste navegador e acompanha os resultados no modo OBS.
+
+- Abra index.html para testar localmente. Clique em Testar animações para ver os efeitos sem alterar os resultados.
+- Em Configurações → Animações, use Fogos de Ano Novo para ligar ou desligar os fogos. Fundo controla as partículas. O tema respeita a preferência do sistema para reduzir movimento.
+- A saudação usa o ano da virada conforme a data da extração. De julho a dezembro mostra o ano seguinte. De janeiro a junho mostra o ano atual.
+- O ajuste automático de escala é o padrão em novos navegadores. Sua escala anterior permanece salva.
+- Para atualizar o painel hospedado, envie todo o conteúdo deste pacote à raiz do mesmo projeto, preservando o domínio e as variáveis da Vercel. Atualize a página do operador e recarregue a fonte Navegador no OBS. Mantenha a URL com ?obs=1 e a resolução de 1920 × 1080.
+- Os arquivos virada.js, virada.css e assets/fonts fazem parte do tema e precisam acompanhar o painel.
 
 ## Publicação e sincronização
 1. Envie todo o conteúdo deste ZIP ao GitHub, inclusive api/sync.js e assets. Importe no Vercel (Other).

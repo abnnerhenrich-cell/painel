@@ -1,0 +1,157 @@
+@font-face{font-family:Inter;src:url("assets/fonts/Inter_400Regular.ttf");font-weight:400;font-display:swap}
+@font-face{font-family:Inter;src:url("assets/fonts/Inter_700Bold.ttf");font-weight:700 900;font-display:swap}
+@font-face{font-family:Mont;src:url("assets/fonts/Montserrat_700Bold.ttf");font-weight:700 900;font-display:swap}
+@font-face{font-family:Mont;src:url("assets/fonts/Montserrat_700Bold_Italic.ttf");font-weight:700 900;font-style:italic;font-display:swap}
+@font-face{font-family:Bodoni;src:url("assets/fonts/BodoniModa_700Bold.ttf");font-weight:700;font-display:swap}
+
+/* Controles fora da fonte do OBS */
+body{background:#070b15}
+nav,#settings,#exitfull{font:14px Inter,Arial,sans-serif;color:#e7ebf5}
+nav{display:block;padding:0 3% 18px;border-top:1px solid #283045;background:#0d1220}
+.tools,.status,.controls,nav label,button{display:flex;align-items:center;gap:9px}
+.status{font-size:12px;color:#aab5ca;padding:13px 0;gap:17px}
+.status strong{color:#f3d692;font:italic 700 17px Mont;letter-spacing:-.5px}
+#syncStatus{margin-left:auto;color:#b3c0d4}
+.tools,.controls{flex-wrap:wrap}
+nav svg,header .contact svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+button,select,#settings input:not([type=checkbox],[type=range]){border:1px solid #333f57;background:#151e30;color:#f1f4f9;border-radius:9px;padding:0 13px;min-height:40px;transition:background .22s,border-color .22s}
+button:hover,select:hover{background:#212e47;border-color:#65789b}
+nav label{margin:0}
+select{cursor:pointer;color-scheme:dark}
+nav .theme{position:relative;color:#ffdc88}
+.theme svg{position:absolute;left:12px;pointer-events:none}
+.theme select{padding-left:38px;color:inherit;background:#2d251a;border-color:#83602f;font-weight:700}
+#full{background:linear-gradient(105deg,#e9b963,#ffe5a3);border:0;color:#201609;font-weight:700}
+#full:hover{filter:brightness(1.08)}
+#clear{margin-left:auto;color:#ffb7ae}
+#settings{background:#0d1220;border-top:1px solid #283045;padding:16px 3% 28px;accent-color:#eebd69;color-scheme:dark}
+#settings h3{margin:20px 0 10px;color:#f0d18d}
+.controls{gap:12px 22px}
+.controls label{display:flex;flex-wrap:wrap;gap:10px;align-items:center;max-width:100%}
+#settings small{display:block;margin-top:15px}
+#settings input[type=color]{width:65px}
+#settings input[type=file]{padding:8px}
+#effects{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+body:not(.broadcast) #view.fit:not(:fullscreen):not(.expanded){max-width:calc((100svh - 112px)*16 / 9)}
+@media(max-width:1200px){button,select{font-size:13px;padding:0 9px}.tools{gap:7px}}
+@media(max-width:800px){.tools>*{flex:auto;justify-content:center}.tools select{width:100%}.status{flex-wrap:wrap;gap:5px 14px}#syncStatus{font-size:11px}}
+.sky,.wish,.contact svg{display:none}
+
+/* Réveillon • 1920 × 1080 */
+#stage.newyear{
+  --gold:#ffdb8b;--foil:linear-gradient(#fffbe3 8%,#ffdf84 34%,#bc7421 57%,#ffd468 78%,#ffefb2 94%);
+  background:#040817;font-family:Inter,Arial,sans-serif;padding:15px 90px 0
+}
+#stage.newyear .bg{
+  background:radial-gradient(ellipse at 50% 0,#13254d 0%,#081229 40%,transparent 72%),
+    radial-gradient(ellipse at 0% 78%,#191e38,transparent 52%),
+    linear-gradient(125deg,#050a19,#060b19 60%,#111a32);
+  animation:none
+}
+#stage.newyear .beam{display:none}
+#stage.newyear.fx-beam .beam{display:block;inset:0;background:linear-gradient(110deg,transparent 37%,#ffdb8b0a 49%,transparent 62%);background-size:300% 100%;animation:flow 14s ease-in-out infinite alternate}
+#stage.newyear .custom{opacity:.32}
+#stage.newyear .sky{display:block;position:absolute;inset:0;z-index:-1;pointer-events:none}
+.sky canvas{position:absolute;inset:0}
+#stage.newyear .watermark{opacity:.13;filter:sepia(1);width:700px}
+#stage.newyear header{height:172px;grid-template-columns:1fr 610px 1fr;padding:0 86px}
+#stage.newyear .brand{position:relative;line-height:1;font-size:109px;font-family:Mont,Arial,sans-serif;
+  letter-spacing:-5px;filter:drop-shadow(0 4px 0 #473118) drop-shadow(0 5px 14px #0009);animation:none}
+.newyear .wordmark{display:inline-block;position:relative;padding:0 14px 4px;transform:scaleX(1.06)}
+#stage.newyear .wordmark b,#stage.newyear .wordmark span{
+  color:transparent;background:var(--foil);background-clip:text;-webkit-background-clip:text;
+  -webkit-text-stroke:2px #ffe8a5}
+#stage.newyear .wordmark span{
+  background-image:linear-gradient(#fff 13%,#fffbea 41%,#cac4bc 59%,#fffef7 79%);
+  -webkit-text-stroke:2px #fff
+}
+.newyear .wordmark:before,.newyear .wordmark:after{
+  content:"";position:absolute;top:2px;left:33%;background:#fffee5;
+  clip-path:polygon(50% 0,56% 43%,100% 50%,56% 57%,50% 100%,44% 57%,0 50%,44% 43%);
+  width:42px;height:42px;transform:rotate(12deg)}
+.newyear .wordmark:after{top:65px;left:91%;width:28px;height:28px}
+.newyear.fx-logo .wordmark:before,.newyear.fx-logo .wordmark:after{animation:glint 4.7s ease-in-out infinite}
+.newyear.fx-logo .wordmark:after{animation-delay:-2.7s}
+.newyear .wish{display:flex;align-items:center;justify-content:center;gap:15px;
+  font:700 26px/1 Mont,Arial,sans-serif;letter-spacing:5px;color:#ffe8ad;margin-top:-5px}
+.newyear #year{font:700 44px/1 Bodoni,Georgia,serif;letter-spacing:1px;color:#ffda81;margin-top:-4px}
+.newyear .wish:before,.newyear .wish:after{content:"";width:64px;height:2px;background:linear-gradient(90deg,transparent,#edb756)}
+.newyear .wish:after{transform:rotate(180deg)}
+.newyear .contact{display:flex;align-items:center;justify-content:center;gap:18px;
+  color:#fffdf8;text-align:left;font-size:38px;line-height:1.22;letter-spacing:.3px;
+  text-shadow:0 2px 5px #020716,0 0 14px #020716,0 0 22px #020716}
+.newyear .contact span{font:700 24px Mont,Arial,sans-serif;color:var(--gold);letter-spacing:3.2px}
+.newyear .contact svg{display:block;flex:none;width:53px;height:53px;stroke-width:2;
+  color:var(--gold);filter:drop-shadow(0 1px 5px #040815)}
+#stage.newyear .line{position:relative;margin:7px 0 17px;height:2px;
+  background:linear-gradient(90deg,transparent,#e9b659 22%,#78552d 43%,#ffdc82 50%,#78552d 57%,#e9b659 78%,transparent);animation:none}
+.newyear .line:before{content:"";position:absolute;top:-5px;left:calc(50% - 6px);width:12px;height:12px;
+  transform:rotate(45deg);background:#ffe398;box-shadow:0 0 0 4px #0b1427,0 0 18px #ffcd68}
+.newyear.fx-line .line:before{animation:pulseGold 3.8s ease-in-out infinite}
+#stage.newyear .panels{gap:54px}
+#stage.newyear .heading{
+  display:flex;align-items:center;justify-content:center;gap:25px;height:69px;
+  margin:0 0 13px;padding:0 24px;border:2px solid #ffdf94;
+  background:linear-gradient(108deg,#b97c2f,#ffdc8e 17%,#ffedb6 34%,#f2c16b 71%,#ffe498 86%,#bb8136);
+  box-shadow:inset 0 0 0 3px #97611f70,inset 0 0 0 5px #ffe69b88,0 4px 15px #0005;
+  color:#121526;font:700 35px/1 Mont,Arial,sans-serif;border-radius:16px
+}
+.newyear .heading .day{font:700 33px Inter}
+.newyear .heading .sep{font-size:0;width:2px;height:32px;background:#74512490;margin:0 5px}
+.newyear .hour{display:flex;align-items:center;gap:12px;font-family:Inter}
+.newyear .hour:before{content:"";display:block;width:23px;height:23px;border-radius:50%;border:3px solid;
+  background:linear-gradient(currentColor,currentColor) 50% 28%/3px 9px no-repeat,
+    linear-gradient(35deg,transparent 35%,currentColor 36% 63%,transparent 64%) 70% 70%/8px 7px no-repeat}
+.newyear .heading .draw:before,.newyear .heading .day:after{content:"✦";font:26px Arial;position:absolute;left:34px;top:18px;color:#65401a}
+.newyear .heading .day:after{left:auto;right:34px}
+#stage.newyear .result{position:relative;grid-template-columns:70px 98px minmax(0,1.05fr) 84px minmax(0,1.25fr);
+  gap:14px;padding:0 24px 0 12px;margin:0 0 8px;height:99px;min-height:0;border-radius:18px;
+  border:1px solid #deaf603f;background:linear-gradient(106deg,#1a2742f7,#101b32ed 55%,#14223aef);
+  box-shadow:inset 0 1px #ffffff0a,0 4px 10px #0004;transition:border-color .35s,box-shadow .35s}
+#stage.newyear .result:nth-child(2){
+  border-color:#ffc960b0;background:linear-gradient(106deg,#624523f5,#262435ef 30%,#1c2133f5 75%,#3a3029f5)}
+#stage.newyear .result:focus-within{border-color:#ffda87;box-shadow:0 0 19px #ffc65938,inset 0 0 15px #ffdc821a}
+#stage.newyear .result:last-child{margin:0}
+#stage.newyear .rank{font:700 37px Mont,Arial,sans-serif;color:#ffdc92;letter-spacing:-1px}
+#stage.newyear .animal{position:relative;width:92px;height:92px;border:3px solid #edc16f;border-radius:50%;background:#091329;
+  box-shadow:0 0 0 2px #0a0e18,0 0 14px #04071380}
+#stage.newyear .animal img{object-fit:cover;filter:saturate(1.08)}
+#stage.newyear .animal.empty{width:80px;height:80px;justify-self:center;border:2px solid #ffda9250;background:#070d1e7a;box-shadow:inset 0 0 10px #0004}
+.newyear .animal.empty .wait-dot{display:none}
+.newyear .animal.empty:after{content:"";width:48px;height:48px;opacity:.76;background:radial-gradient(ellipse 23% 19% at 50% 67%,#dac193 96%,transparent),
+radial-gradient(ellipse 16% 14% at 36% 73%,#dac193 96%,transparent),radial-gradient(ellipse 16% 14% at 64% 73%,#dac193 96%,transparent),
+radial-gradient(ellipse 10% 14% at 37% 27%,#dac193 96%,transparent),radial-gradient(ellipse 10% 14% at 63% 27%,#dac193 96%,transparent),
+radial-gradient(ellipse 9% 13% at 15% 46%,#dac193 96%,transparent),radial-gradient(ellipse 9% 13% at 85% 46%,#dac193 96%,transparent)}
+#stage.newyear .cell,#stage.newyear .prize-wrap{box-shadow:none;background:none;min-width:0;border-radius:10px;color:#f7f9ff;font-family:Inter}
+#stage.newyear .prize-wrap{height:73px;background:#03081975;border:1px solid #bec9e318;transition:background .3s,border-color .3s}
+#stage.newyear .prize-wrap:focus-within{background:#080e1f;border-color:#ffd77f}
+#stage.newyear .prize-wrap .number{font:700 59px Inter,Arial,sans-serif;letter-spacing:4px;color:white;outline:none;caret-color:#ffcf72}
+#stage.newyear .prize-label{font:700 28px Inter;color:#b0b9cd;letter-spacing:1px}
+#stage.newyear .prize-wrap:focus-within .prize-label{opacity:0}
+#stage.newyear .cell[id^=g]{color:#ffda88;font-size:40px}
+#stage.newyear .name{font:700 34px Mont,Arial,sans-serif;letter-spacing:.2px;height:46px;border-left:1px solid #ffe7a744;border-radius:0;text-align:center}
+#stage.newyear .wait-dot{background:#e2c891;width:10px;height:10px}
+#stage.newyear .cell[id^=g].waiting .wait-dot{display:none}
+#stage.newyear .cell[id^=g].waiting:before{content:"–";font:400 35px Inter;color:#bba678}
+#stage.newyear .single .name{font-size:40px}
+#stage.newyear .single .result{grid-template-columns:98px 106px 1fr 121px 1.22fr}
+#stage.newyear.fx-wait .wait-dot{animation:signal 2s ease-in-out infinite!important}
+#stage.newyear.fx-wait .wait-dot:nth-child(2){animation-delay:.22s!important}
+#stage.newyear.fx-wait .wait-dot:nth-child(3){animation-delay:.44s!important}
+#stage.newyear.fx-session .enter{animation:none}
+#stage.newyear.fx-session .enter .result,#stage.newyear.fx-session .enter .heading{animation:arrive .65s cubic-bezier(.2,.75,.2,1) calc(var(--i,0)*55ms) backwards}
+#stage.newyear.fx-result .reveal .cell{animation:lit .85s ease-out}
+#stage.newyear.fx-animal .reveal .animal{animation:portrait .7s cubic-bezier(.2,.75,.2,1)}
+#stage.newyear.fx-result .reveal:after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(110deg,transparent 36%,#ffe4a533 49%,transparent 60%) -100% 0 / 220% 100%;animation:shine 1.15s both}
+@keyframes arrive{from{opacity:0;transform:translateY(18px)}}
+@keyframes glint{0%,32%,100%{transform:rotate(0) scale(0);opacity:0}13%{opacity:1;transform:rotate(90deg) scale(1.2)}}
+@keyframes pulseGold{50%{box-shadow:0 0 0 4px #101725,0 0 27px 7px #ffd88480}}
+@keyframes signal{0%,100%{opacity:.36}50%{opacity:1;transform:translateY(-4px)}}
+@keyframes lit{0%{color:#ffdc8f;text-shadow:0 0 18px #ffc76680;transform:translateY(4px)}}
+@keyframes portrait{0%{transform:scale(.82);opacity:.6}54%{transform:scale(1.04);box-shadow:0 0 16px #ffd48388}}
+@keyframes shine{from{background-position:100% 0}to{background-position:0 0}}
+@media(prefers-reduced-motion:reduce){
+  #stage.newyear *,#stage.newyear *::before,#stage.newyear *::after,#stage.newyear.fx-wait .result .cell.waiting .wait-dot{animation:none!important;transition:none!important}
+  #stage.newyear .reveal:after{display:none}
+}
